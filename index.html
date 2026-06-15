@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng Học tập: Hình Chữ Nhật</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #f0f7ff;
+        }
+        .highlight-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; stroke-width: 3; }
+            50% { opacity: 0.4; stroke-width: 6; }
+        }
+        .ruler-transition {
+            transition: all 1s ease-in-out;
+        }
+        .protractor-transition {
+            transition: all 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md p-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-blue-600 p-2.5 rounded-lg font-bold text-xl shadow-inner">
+                    1
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">HÌNH CHỮ NHẬT</h1>
+                    <p class="text-xs md:text-sm text-blue-100">Một số yếu tố cơ bản của hình chữ nhật</p>
+                </div>
+            </div>
+            <!-- Chuyển tab -->
+            <nav class="flex bg-white/10 p-1 rounded-lg text-sm font-medium">
+                <button onclick="switchTab('hd1')" id="tab-hd1" class="px-4 py-2 rounded-md transition bg-white text-blue-700 shadow-sm">
+                    HĐ1: Thực tế
+                </button>
+                <button onclick="switchTab('hd2')" id="tab-hd2" class="px-4 py-2 rounded-md transition text-white hover:bg-white/20">
+                    HĐ2: Cấu tạo & Đo đạc
+                </button>
+                <button onclick="switchTab('nhanxet')" id="tab-nhanxet" class="px-4 py-2 rounded-md transition text-white hover:bg-white/20">
+                    Nhận xét & Ghi nhớ
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto p-4 flex-grow flex flex-col justify-start">
+
+        <!-- TAB 1: HOẠT ĐỘNG 1 - TÌM HÌNH CHỮ NHẬT TRONG THỰC TẾ -->
+        <section id="sec-hd1" class="tab-content block">
+            <div class="bg-white rounded-2xl shadow-xl p-6 mb-6 border border-blue-100">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-red-500 text-white font-bold text-xs px-2.5 py-1 rounded-full">HĐ 1</span>
+                    <h2 class="text-lg font-semibold text-gray-800">Em hãy tìm một số hình ảnh của hình chữ nhật trong thực tế.</h2>
+                </div>
+
+                <p class="text-gray-600 mb-6 text-sm">Hãy quan sát kỹ căn phòng ấm cúng bên dưới và nhấp vào <b>5 đồ vật có dạng hình chữ nhật</b> để giúp bạn nhỏ dọn dẹp trang trí phòng nhé!</p>
+
+                <!-- Trò chơi Tìm đồ vật hình chữ nhật -->
+                <div class="relative max-w-4xl mx-auto rounded-xl overflow-hidden border-4 border-dashed border-blue-200 shadow-inner bg-slate-900" style="aspect-ratio: 16/9;">
+                    <!-- Ảnh nền minh họa căn phòng (SVG vector vẽ trực tiếp để không lỗi link ảnh) -->
+                    <svg viewBox="0 0 800 450" class="w-full h-full select-none">
+                        <!-- Tường & Sàn -->
+                        <polygon points="0,0 800,0 800,380 0,380" fill="#fef3c7" />
+                        <polygon points="0,380 800,380 800,450 0,450" fill="#d97706" opacity="0.8" />
+                        <!-- Đường sọc gỗ sàn -->
+                        <line x1="100" y1="380" x2="50" y2="450" stroke="#b45309" stroke-width="2" />
+                        <line x1="300" y1="380" x2="250" y2="450" stroke="#b45309" stroke-width="2" />
+                        <line x1="500" y1="380" x2="500" y2="450" stroke="#b45309" stroke-width="2" />
+                        <line x1="700" y1="380" x2="750" y2="450" stroke="#b45309" stroke-width="2" />
+
+                        <!-- 1. Cửa sổ bên phải (HÌNH CHỮ NHẬT) -->
+                        <g id="item-cua-so" class="cursor-pointer group" onclick="clickItem('cua-so')">
+                            <!-- Khung ngoài -->
+                            <rect x="620" y="80" width="100" height="180" fill="#a1a1aa" rx="4" class="group-hover:stroke-blue-400 group-hover:stroke-2 transition" />
+                            <rect x="625" y="85" width="90" height="170" fill="#e0f2fe" />
+                            <!-- Khung chia ô -->
+                            <line x1="670" y1="85" x2="670" y2="255" stroke="#a1a1aa" stroke-width="3" />
+                            <line x1="625" y1="140" x2="715" y2="140" stroke="#a1a1aa" stroke-width="3" />
+                            <line x1="625" y1="200" x2="715" y2="200" stroke="#a1a1aa" stroke-width="3" />
+                        </g>
+
+                        <!-- 2. Bức tranh treo tường (HÌNH CHỮ NHẬT) -->
+                        <g id="item-bức-tranh" class="cursor-pointer group" onclick="clickItem('bức-tranh')">
+                            <rect x="320" y="50" width="160" height="100" fill="#b45309" rx="3" class="group-hover:stroke-blue-400 group-hover:stroke-2 transition" />
+                            <rect x="328" y="58" width="144" height="84" fill="#6ee7b7" />
+                            <!-- Vẽ cảnh núi non trong tranh -->
+                            <polygon points="328,142 370,100 410,142" fill="#047857" />
+                            <polygon points="380,142 420,90 472,142" fill="#065f46" />
+                            <circle cx="440" cy="80" r="12" fill="#fef08a" />
+                        </g>
+
+                        <!-- 3. Tivi màn hình phẳng (HÌNH CHỮ NHẬT) -->
+                        <g id="item-tivi" class="cursor-pointer group" onclick="clickItem('tivi')">
+                            <!-- Kệ TV -->
+                            <rect x="250" y="280" width="300" height="40" fill="#4b5563" rx="2" />
+                            <rect x="300" y="320" width="200" height="10" fill="#1f2937" />
+                            <!-- Tivi chính -->
+                            <rect x="290" y="180" width="220" height="110" fill="#111827" rx="6" stroke="#374151" stroke-width="3" class="group-hover:stroke-blue-400 group-hover:stroke-2" />
+                            <!-- Màn hình trong -->
+                            <rect x="295" y="185" width="210" height="100" fill="#1f2937" />
+                            <!-- Chân đế -->
+                            <polygon points="380,290 420,290 410,280 390,280" fill="#374151" />
+                        </g>
+
+                        <!-- 4. Thảm lau chân dưới đất (HÌNH CHỮ NHẬT) -->
+                        <g id="item-thảm" class="cursor-pointer group" onclick="clickItem('thảm')">
+                            <ellipse cx="400" cy="410" rx="140" ry="25" fill="#f43f5e" opacity="0.1" /> <!-- Bóng thảm -->
+                            <polygon points="260,400 540,400 560,435 240,435" fill="#e11d48" class="group-hover:stroke-blue-400 group-hover:stroke-2" />
+                            <!-- Hoa văn trên thảm -->
+                            <polygon points="290,405 510,405 525,430 275,430" fill="none" stroke="#fecdd3" stroke-width="2" stroke-dasharray="5,5" />
+                        </g>
+
+                        <!-- 5. Cánh cửa ra vào bên trái (HÌNH CHỮ NHẬT) -->
+                        <g id="item-cửa-chính" class="cursor-pointer group" onclick="clickItem('cửa-chính')">
+                            <!-- Khung bao cửa -->
+                            <polygon points="60,60 140,60 140,380 60,380" fill="#78350f" />
+                            <!-- Cánh cửa đang hơi hé -->
+                            <polygon points="65,65 130,50 130,375 65,375" fill="#1e3a8a" class="group-hover:stroke-blue-400 group-hover:stroke-2" />
+                            <!-- Ô kính trên cửa -->
+                            <polygon points="75,80 115,75 115,160 75,160" fill="#bae6fd" opacity="0.9" />
+                            <!-- Tay nắm cửa tròn -->
+                            <circle cx="120" cy="220" r="5" fill="#fbbf24" />
+                        </g>
+
+                        <!-- Một số vật trang trí KHÔNG PHẢI hình chữ nhật để đánh lạc hướng -->
+                        <!-- Đồng hồ hình tròn -->
+                        <g class="cursor-pointer" onclick="clickWrongItem('đồng hồ tròn')">
+                            <circle cx="210" cy="100" r="30" fill="#ffffff" stroke="#4b5563" stroke-width="4" />
+                            <circle cx="210" cy="100" r="2" fill="#000000" />
+                            <line x1="210" y1="100" x2="210" y2="80" stroke="#111827" stroke-width="2" />
+                            <line x1="210" y1="100" x2="225" y2="105" stroke="#111827" stroke-width="2" />
+                        </g>
+                        <!-- Quả bóng tròn dưới sàn -->
+                        <circle cx="180" cy="405" r="22" fill="#f97316" class="cursor-pointer" onclick="clickWrongItem('quả bóng tròn')" />
+                    </svg>
+
+                    <!-- Khung thông báo tiến độ trực quan ngay góc -->
+                    <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-md text-xs md:text-sm font-semibold text-slate-800 flex items-center gap-2">
+                        <span class="text-blue-600">Đã tìm thấy:</span>
+                        <span id="score-text" class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">0/5 đồ vật</span>
+                    </div>
+                </div>
+
+                <!-- Chú thích / Kết quả tương tác -->
+                <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div id="check-cua-so" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-400 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-regular fa-window-maximize text-xl"></i>
+                        <span>Cửa sổ</span>
+                    </div>
+                    <div id="check-bức-tranh" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-400 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-regular fa-image text-xl"></i>
+                        <span>Bức tranh</span>
+                    </div>
+                    <div id="check-tivi" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-400 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-tv text-xl"></i>
+                        <span>Màn hình TV</span>
+                    </div>
+                    <div id="check-thảm" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-400 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-square text-xl"></i>
+                        <span>Thảm lau chân</span>
+                    </div>
+                    <div id="check-cửa-chính" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-center text-xs font-semibold text-gray-400 flex flex-col items-center justify-center gap-1">
+                        <i class="fa-solid fa-door-open text-xl"></i>
+                        <span>Cánh cửa chính</span>
+                    </div>
+                </div>
+
+                <div id="game-message" class="mt-4 p-3 rounded-lg text-center font-medium hidden">
+                    <!-- Sẽ hiện thông báo chúc mừng bằng JS -->
+                </div>
+            </div>
+
+            <!-- Nút tiếp tục -->
+            <div class="flex justify-end">
+                <button onclick="switchTab('hd2')" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium shadow-md hover:bg-blue-700 transition flex items-center gap-2">
+                    Tiếp tục học HĐ2: Cấu tạo & Đo đạc <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- TAB 2: HOẠT ĐỘNG 2 - QUAN SÁT & ĐO ĐẠC HÌNH CHỮ NHẬT -->
+        <section id="sec-hd2" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- PANEL TRÁI: ĐIỀU KHIỂN HOẠT CẢNH (Lg: 4/12) -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    
+                    <!-- BỘ TÙY CHỈNH KÍCH THƯỚC (NEW) -->
+                    <div class="bg-white rounded-xl shadow-md p-5 border border-blue-500/30">
+                        <h3 class="font-bold text-blue-700 mb-2 flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-sliders text-blue-500"></i>
+                            Tùy chỉnh Kích thước Hình chữ nhật
+                        </h3>
+                        <p class="text-xs text-gray-500 mb-4">Kéo thanh trượt để phóng to, thu nhỏ hình tùy ý trước khi đo!</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-gray-700 mb-1">
+                                    <span>Chiều rộng (AD, BC):</span>
+                                    <span id="width-val-display" class="text-blue-600">30 cm</span>
+                                </div>
+                                <input type="range" id="slider-width" min="150" max="420" value="300" step="10"
+                                       class="w-full h-1.5 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                                       oninput="onResizeRectangle()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-gray-700 mb-1">
+                                    <span>Chiều cao (AB, CD):</span>
+                                    <span id="height-val-display" class="text-blue-600">16 cm</span>
+                                </div>
+                                <input type="range" id="slider-height" min="80" max="220" value="160" step="10"
+                                       class="w-full h-1.5 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                                       oninput="onResizeRectangle()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mục lục hoạt động -->
+                    <div class="bg-white rounded-xl shadow-md p-5 border border-blue-500/20">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-red-500 text-white font-bold text-xs px-2.5 py-1 rounded-full">HĐ 2</span>
+                            <h3 class="font-bold text-slate-800">Khám phá Hình 4.8</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Nhấp vào các yếu tố dưới đây để xem hoạt cảnh chi tiết trên hình vẽ.</p>
+
+                        <div class="flex flex-col gap-2">
+                            <button onclick="highlightElement('dinh')" class="flex items-center justify-between p-3 rounded-lg bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition border-l-4 border-blue-500">
+                                <span>1. Các Đỉnh (A, B, C, D)</span>
+                                <i class="fa-solid fa-circle-dot text-xs"></i>
+                            </button>
+                            <button onclick="highlightElement('canh-doi')" class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100 transition border-l-4 border-emerald-500">
+                                <span>2. Các Cạnh Đối Diện</span>
+                                <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                            </button>
+                            <button onclick="highlightElement('duong-cheo')" class="flex items-center justify-between p-3 rounded-lg bg-purple-50 text-purple-700 text-sm font-semibold hover:bg-purple-100 transition border-l-4 border-purple-500">
+                                <span>3. Hai Đường Chéo (AC, BD)</span>
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
+                            <button onclick="highlightElement('goc')" class="flex items-center justify-between p-3 rounded-lg bg-amber-50 text-amber-700 text-sm font-semibold hover:bg-amber-100 transition border-l-4 border-amber-500">
+                                <span>4. Bốn Góc Vuông</span>
+                                <i class="fa-solid fa-angle-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng đo đạc & Mô phỏng tự động -->
+                    <div class="bg-white rounded-xl shadow-md p-5 border border-slate-200 flex-grow">
+                        <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-compass-drafting text-blue-500"></i>
+                            Công cụ Đo Đạc Ảo
+                        </h3>
+                        <p class="text-xs text-gray-500 mb-4">Hãy chạy hoạt cảnh để thực hiện các yêu cầu trong sách giáo khoa một cách sinh động!</p>
+
+                        <div class="flex flex-col gap-3">
+                            <!-- Nút đo 4 góc bằng thước đo góc -->
+                            <button onclick="runMeasureAngles()" class="w-full py-2.5 px-4 bg-amber-500 text-white font-medium rounded-lg hover:bg-amber-600 transition shadow-sm text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-notch"></i>
+                                Mô phỏng đo 4 góc bằng Thước đo góc
+                            </button>
+
+                            <!-- Nút đo so sánh cạnh đối bằng thước kẻ -->
+                            <button onclick="runMeasureOppositeSides()" class="w-full py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 transition shadow-sm text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-ruler-horizontal"></i>
+                                So sánh các Cạnh Đối
+                            </button>
+
+                            <!-- Nút đo so sánh hai đường chéo -->
+                            <button onclick="runMeasureDiagonals()" class="w-full py-2.5 px-4 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition shadow-sm text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                                So sánh Hai Đường Chéo
+                            </button>
+
+                            <!-- Nút Đặt lại hình cũ -->
+                            <button onclick="resetMeasurement()" class="w-full py-2 px-4 bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium rounded-lg transition text-xs flex items-center justify-center gap-1 border border-slate-200">
+                                <i class="fa-solid fa-rotate-left"></i> Đặt lại Trạng thái Ban đầu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL PHẢI: KHU VỰC VẼ HÌNH CHỮ NHẬT TƯƠNG TÁC (Lg: 8/12) -->
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-100 flex-grow flex flex-col justify-between relative overflow-hidden" style="min-height: 480px;">
+                        
+                        <!-- Tiêu đề của khung hình tương tác -->
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-2">
+                            <span id="interactive-title" class="text-sm font-bold text-slate-700">Hình Chữ Nhật ABCD</span>
+                            <span id="interactive-subtitle" class="text-xs text-blue-500 animate-pulse font-medium">Bấm một phím bên trái để bắt đầu mô phỏng</span>
+                        </div>
+
+                        <!-- Khung vẽ chính SVG -->
+                        <div class="relative w-full flex-grow flex items-center justify-center bg-slate-50 rounded-xl border border-slate-200" style="min-height: 320px;">
+                            
+                            <svg id="svg-board" viewBox="0 0 600 320" class="w-full h-full select-none max-w-lg mx-auto">
+                                <!-- Định nghĩa mũi tên và mẫu hoa văn cho thước kẻ và góc -->
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+                                    </marker>
+                                </defs>
+
+                                <!-- VẼ HÌNH CHỮ NHẬT ABCD (Tọa độ được cập nhật động bằng JS) -->
+                                <!-- Nền Hình Chữ Nhật khi highlight yếu tố -->
+                                <rect id="rect-fill" x="150" y="80" width="300" height="160" fill="transparent" class="transition-all duration-300" />
+
+                                <!-- Đường lưới mờ tạo cảm giác học toán trực quan -->
+                                <g opacity="0.15">
+                                    <path d="M 50,0 L 50,320 M 100,0 L 100,320 M 150,0 L 150,320 M 200,0 L 200,320 M 250,0 L 250,320 M 300,0 L 300,320 M 350,0 L 350,320 M 400,0 L 400,320 M 450,0 L 450,320 M 500,0 L 500,320 M 550,0 L 550,320" stroke="#000" stroke-width="1" />
+                                    <path d="M 0,40 L 600,40 M 0,80 L 600,80 M 0,120 L 600,120 M 0,160 L 600,160 M 0,200 L 600,200 M 0,240 L 600,240 M 0,280 L 600,280" stroke="#000" stroke-width="1" />
+                                </g>
+
+                                <!-- Ký hiệu góc vuông (Góc vuông tại A, B, C, D) -->
+                                <path id="angle-A" d="" fill="none" stroke="#6b7280" stroke-width="1.5" />
+                                <path id="angle-B" d="" fill="none" stroke="#6b7280" stroke-width="1.5" />
+                                <path id="angle-C" d="" fill="none" stroke="#6b7280" stroke-width="1.5" />
+                                <path id="angle-D" d="" fill="none" stroke="#6b7280" stroke-width="1.5" />
+
+                                <!-- Hai đường chéo AC và BD -->
+                                <line id="diag-AC" x1="150" y1="240" x2="450" y2="80" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4" class="transition-all duration-500" />
+                                <line id="diag-BD" x1="150" y1="80" x2="450" y2="240" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4" class="transition-all duration-500" />
+
+                                <!-- Bốn Cạnh Chính (Vẽ đè lên để dễ đổi màu) -->
+                                <line id="side-AB" x1="150" y1="240" x2="150" y2="80" stroke="#374151" stroke-width="2.5" class="transition-all duration-500" />
+                                <line id="side-CD" x1="450" y1="80" x2="450" y2="240" stroke="#374151" stroke-width="2.5" class="transition-all duration-500" />
+                                <line id="side-AD" x1="150" y1="240" x2="450" y2="240" stroke="#374151" stroke-width="2.5" class="transition-all duration-500" />
+                                <line id="side-BC" x1="150" y1="80" x2="450" y2="80" stroke="#374151" stroke-width="2.5" class="transition-all duration-500" />
+
+                                <!-- HIỂN THỊ SỐ ĐO TRỰC QUAN TRÊN CẠNH / ĐƯỜNG CHÉO (NEW) -->
+                                <g id="measurement-labels" font-size="12" font-weight="bold" text-anchor="middle" class="transition-all duration-300">
+                                    <rect id="bg-val-AD" fill="#10b981" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-AD" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+
+                                    <rect id="bg-val-BC" fill="#10b981" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-BC" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+
+                                    <rect id="bg-val-AB" fill="#f43f5e" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-AB" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+
+                                    <rect id="bg-val-CD" fill="#f43f5e" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-CD" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+
+                                    <rect id="bg-val-AC" fill="#8b5cf6" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-AC" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+
+                                    <rect id="bg-val-BD" fill="#ec4899" rx="3" width="55" height="18" class="opacity-0 transition-opacity duration-300" />
+                                    <text id="val-BD" fill="#ffffff" class="opacity-0 transition-opacity duration-300">0 cm</text>
+                                </g>
+
+                                <!-- Bốn Đỉnh dạng chấm tròn tròn -->
+                                <circle id="pt-A" cx="150" cy="240" r="5" fill="#1f2937" class="transition-all duration-300" />
+                                <circle id="pt-B" cx="150" cy="80" r="5" fill="#1f2937" class="transition-all duration-300" />
+                                <circle id="pt-C" cx="450" cy="80" r="5" fill="#1f2937" class="transition-all duration-300" />
+                                <circle id="pt-D" cx="450" cy="240" r="5" fill="#1f2937" class="transition-all duration-300" />
+
+                                <!-- Nhãn văn bản đỉnh A, B, C, D -->
+                                <text id="lbl-A" x="130" y="255" font-weight="bold" fill="#111827" class="transition-all duration-300">A</text>
+                                <text id="lbl-B" x="130" y="75" font-weight="bold" fill="#111827" class="transition-all duration-300">B</text>
+                                <text id="lbl-C" x="465" y="75" font-weight="bold" fill="#111827" class="transition-all duration-300">C</text>
+                                <text id="lbl-D" x="465" y="255" font-weight="bold" fill="#111827" class="transition-all duration-300">D</text>
+
+
+                                <!-- THƯỚC ĐO GÓC ẢO -->
+                                <g id="protractor" class="protractor-transition opacity-0" transform="translate(150, 240)">
+                                    <path d="M -70,0 A 70,70 0 0,1 70,0 Z" fill="#f59e0b" opacity="0.4" stroke="#d97706" stroke-width="2" />
+                                    <line x1="-70" y1="0" x2="70" y2="0" stroke="#d97706" stroke-width="2" />
+                                    <!-- Tâm thước -->
+                                    <circle cx="0" cy="0" r="4" fill="#d97706" />
+                                    <!-- Các khía vạch độ chính -->
+                                    <line x1="0" y1="-70" x2="0" y2="-62" stroke="#d97706" stroke-width="2" /> <!-- 90 độ -->
+                                    <line x1="-49.5" y1="-49.5" x2="-43.8" y2="-43.8" stroke="#d97706" stroke-width="1.5" /> <!-- 45 độ -->
+                                    <line x1="49.5" y1="-49.5" x2="43.8" y2="-43.8" stroke="#d97706" stroke-width="1.5" /> <!-- 135 độ -->
+                                    <!-- Nhãn 90 độ -->
+                                    <text x="0" y="-45" font-size="10" font-weight="bold" fill="#78350f" text-anchor="middle">90°</text>
+                                </g>
+
+
+                                <!-- THƯỚC THẲNG ĐO CẠNH ĐƯỜNG CHÉO (Màu vàng trong suốt có thang đo chi tiết) -->
+                                <g id="ruler" class="ruler-transition opacity-0" transform="translate(150, 255) rotate(0)">
+                                    <!-- Thân thước dẻo màu xanh lam trong suốt dài hơn cũ -->
+                                    <rect x="-15" y="-12" width="450" height="24" fill="#3b82f6" opacity="0.3" stroke="#2563eb" stroke-width="1.5" rx="2" />
+                                    <!-- Vạch phân chia đơn vị đến 420px -->
+                                    <path d="M 0,12 L 0,-2 
+                                             M 10,12 L 10,6 M 20,12 L 20,6 M 30,12 L 30,6 M 40,12 L 40,6 M 50,12 L 50,2
+                                             M 60,12 L 60,6 M 70,12 L 70,6 M 80,12 L 80,6 M 90,12 L 90,6 M 100,12 L 100,2
+                                             M 110,12 L 110,6 M 120,12 L 120,6 M 130,12 L 130,6 M 140,12 L 140,6 M 150,12 L 150,2
+                                             M 160,12 L 160,6 M 170,12 L 170,6 M 180,12 L 180,6 M 190,12 L 190,6 M 200,12 L 200,2
+                                             M 210,12 L 210,6 M 220,12 L 220,6 M 230,12 L 230,6 M 240,12 L 240,6 M 250,12 L 250,2
+                                             M 260,12 L 260,6 M 270,12 L 270,6 M 280,12 L 280,6 M 290,12 L 290,6 M 300,12 L 300,2
+                                             M 310,12 L 310,6 M 320,12 L 320,6 M 330,12 L 330,6 M 340,12 L 340,6 M 350,12 L 350,2
+                                             M 360,12 L 360,6 M 370,12 L 370,6 M 380,12 L 380,6 M 390,12 L 390,6 M 400,12 L 400,2
+                                             M 410,12 L 410,6 M 420,12 L 420,2" 
+                                          stroke="#1d4ed8" stroke-width="1" />
+                                    
+                                    <!-- Nhãn số chỉ đơn vị (0 đến 42 cm) -->
+                                    <text x="0" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">0</text>
+                                    <text x="50" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">5</text>
+                                    <text x="100" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">10</text>
+                                    <text x="150" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">15</text>
+                                    <text x="200" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">20</text>
+                                    <text x="250" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">25</text>
+                                    <text x="300" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">30</text>
+                                    <text x="350" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">35</text>
+                                    <text x="400" y="-4" font-size="8" fill="#1e3a8a" text-anchor="middle">40</text>
+                                </g>
+
+                            </svg>
+
+                            <!-- Khung bong bóng giải thích nhanh nổi trên hình vẽ -->
+                            <div id="action-bubble" class="absolute bottom-3 right-3 bg-slate-900/90 text-white backdrop-blur px-4 py-2.5 rounded-xl shadow-lg text-xs font-light max-w-[280px] hidden transition-all duration-300">
+                                <p id="action-bubble-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Khối Thông tin Gợi ý học tập -->
+                        <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-lightbulb text-blue-500 mt-1 text-lg"></i>
+                                <div class="text-xs md:text-sm text-blue-800 space-y-1">
+                                    <span class="font-bold block">Hãy ghi nhớ kết quả đo đạc:</span>
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li>Bốn góc ở đỉnh A, B, C, D đều là góc vuông (90 độ).</li>
+                                        <li>Cặp cạnh đối diện có độ dài bằng nhau: AB = CD và AD = BC.</li>
+                                        <li>Hai đường chéo chính có độ dài bằng nhau: AC = BD.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- TAB 3: TỔNG KẾT & GHI NHỚ (TRÒ CHƠI ÔN TẬP CHỚP NHOÁNG) -->
+        <section id="sec-nhanxet" class="tab-content hidden">
+            <div class="max-w-3xl mx-auto flex flex-col gap-6">
+                
+                <!-- Bảng vàng kiến thức -->
+                <div class="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-2xl p-6 shadow-md border-2 border-amber-300">
+                    <h2 class="text-xl font-bold text-amber-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-500"></i>
+                        NHẬN XÉT QUAN TRỌNG VỀ HÌNH CHỮ NHẬT
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl shadow-sm border border-amber-200">
+                            <span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">1</span>
+                            <span class="font-medium text-slate-800">Bốn góc bằng nhau và bằng <strong class="text-amber-600 font-extrabold text-base">90 độ</strong>.</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl shadow-sm border border-amber-200">
+                            <span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">2</span>
+                            <span class="font-medium text-slate-800">Các cạnh đối diện có độ dài <strong class="text-amber-600 font-extrabold text-base">bằng nhau</strong> (AB = CD và AD = BC).</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl shadow-sm border border-amber-200">
+                            <span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">3</span>
+                            <span class="font-medium text-slate-800">Hai đường chéo có độ dài <strong class="text-amber-600 font-extrabold text-base">bằng nhau</strong> (AC = BD).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game trắc nghiệm củng cố kiến thức nhanh -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-rose-500"></i>
+                        Thử thách Nhanh: Đố vui học tập
+                    </h3>
+                    
+                    <div id="quiz-container" class="space-y-4">
+                        <!-- Câu hỏi 1 -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <p class="font-semibold text-slate-800 mb-3 text-sm">Câu 1: Trong hình chữ nhật ABCD, đường chéo AC = 10 cm thì đường chéo BD dài bao nhiêu?</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="answerQuiz(1, true)" class="quiz-btn-1 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    A. Chắc chắn bằng 10 cm
+                                </button>
+                                <button onclick="answerQuiz(1, false)" class="quiz-btn-1 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    B. Nhỏ hơn 10 cm
+                                </button>
+                                <button onclick="answerQuiz(1, false)" class="quiz-btn-1 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    C. Lớn hơn 10 cm
+                                </button>
+                                <button onclick="answerQuiz(1, false)" class="quiz-btn-1 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    D. Không thể xác định được
+                                </button>
+                            </div>
+                            <div id="quiz-feedback-1" class="mt-2 text-xs font-semibold hidden"></div>
+                        </div>
+
+                        <!-- Câu hỏi 2 -->
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <p class="font-semibold text-slate-800 mb-3 text-sm">Câu 2: Hình chữ nhật có tất cả mấy góc vuông?</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="answerQuiz(2, false)" class="quiz-btn-2 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    A. 2 góc vuông
+                                </button>
+                                <button onclick="answerQuiz(2, false)" class="quiz-btn-2 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    B. 3 góc vuông
+                                </button>
+                                <button onclick="answerQuiz(2, true)" class="quiz-btn-2 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    C. 4 góc vuông
+                                </button>
+                                <button onclick="answerQuiz(2, false)" class="quiz-btn-2 py-2 px-4 bg-white hover:bg-blue-50 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 transition">
+                                    D. Không có góc vuông nào
+                                </button>
+                            </div>
+                            <div id="quiz-feedback-2" class="mt-2 text-xs font-semibold hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-xs border-t border-slate-700">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>© 2026 Học liệu toán học trực quan và sinh động</p>
+            <p>Thiết kế dựa trên Sách giáo khoa Toán 6 (Chân trời sáng tạo / Kết nối tri thức)</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript code logic để xử lý chuyển tab, trò chơi tìm đồ và chạy hoạt ảnh thước đo -->
+    <script>
+        // --- CHUYỂN TAB ---
+        function switchTab(tabId) {
+            // Ẩn tất cả tab
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            // Hiện tab được chọn
+            const targetTab = document.getElementById(`sec-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+                targetTab.classList.add('block');
+            }
+
+            // Đổi trạng thái nút tab chủ động
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.className = "px-4 py-2 rounded-md transition text-white hover:bg-white/20";
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "px-4 py-2 rounded-md transition bg-white text-blue-700 shadow-sm";
+            }
+        }
+
+        // --- TRÒ CHƠI TÌM ĐỒ VẬT HÌNH CHỮ NHẬT TRONG THỰC TẾ ---
+        const itemsToFind = {
+            'cua-so': false,
+            'bức-tranh': false,
+            'tivi': false,
+            'thảm': false,
+            'cửa-chính': false
+        };
+        let foundCount = 0;
+
+        function clickItem(itemId) {
+            if (itemsToFind[itemId]) return; // Đã tìm rồi thì không làm gì nữa
+            
+            itemsToFind[itemId] = true;
+            foundCount++;
+            
+            // Đổi màu đồ vật trong SVG bằng cách tìm element và thêm stroke rực rỡ
+            const element = document.getElementById(`item-${itemId}`);
+            if (element) {
+                const rects = element.querySelectorAll('rect, polygon');
+                rects.forEach(el => {
+                    el.style.stroke = "#10b981"; // Đổi thành viền xanh lá
+                    el.style.strokeWidth = "3px";
+                });
+            }
+
+            // Đổi màu widget bên dưới
+            const checkWidget = document.getElementById(`check-${itemId}`);
+            if (checkWidget) {
+                checkWidget.className = "p-3 bg-emerald-50 border-2 border-emerald-500 rounded-xl text-center text-xs font-bold text-emerald-700 flex flex-col items-center justify-center gap-1 scale-105 transition duration-300";
+                // Chèn dấu check icon
+                const icon = checkWidget.querySelector('i');
+                if (icon) {
+                    icon.className = "fa-solid fa-circle-check text-emerald-600 text-xl";
+                }
+            }
+
+            // Cập nhật điểm số
+            document.getElementById('score-text').innerText = `${foundCount}/5 đồ vật`;
+
+            // Thông báo cổ vũ
+            const msgBox = document.getElementById('game-message');
+            msgBox.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
+            msgBox.classList.add('bg-emerald-50', 'text-emerald-700', 'block');
+            msgBox.innerHTML = `🌟 Tuyệt vời! Bạn vừa tìm ra <b>${itemId.replace('-', ' ').toUpperCase()}</b> có dạng hình chữ nhật!`;
+
+            if (foundCount === 5) {
+                msgBox.innerHTML = `🎉 <b>CHÚC MỪNG BẠN ĐÃ HOÀN THÀNH!</b> Tất cả 5 đồ vật đều có dạng hình chữ nhật phẳng hoàn hảo trong thực tế. Giờ hãy sang hoạt động tiếp theo nhé!`;
+                msgBox.className = "mt-4 p-4 rounded-xl text-center font-bold bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-400 text-emerald-800 animate-bounce";
+            }
+        }
+
+        // --- ĐÁNH DẤU CHỌN SAI ---
+        function clickWrongItem(itemName) {
+            const msgBox = document.getElementById('game-message');
+            msgBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-red-700');
+            msgBox.classList.add('bg-red-100', 'text-red-800', 'block');
+            msgBox.innerHTML = `❌ Ôi! <b>${itemName}</b> có dạng hình tròn, không phải hình chữ nhật rồi. Hãy thử quan sát lại nhé!`;
+        }
+
+
+        // --- HOẠT CẢNH VẼ HÌNH CHỮ NHẬT TƯƠNG TÁC (TAB 2) ---
+
+        // Trạng thái kích thước hiện tại (mặc định: rộng = 300px (30cm), cao = 160px (16cm))
+        let rectWidth = 300;
+        let rectHeight = 160;
+
+        // Điểm trung tâm cố định của bảng vẽ (600, 320)
+        const centerX = 300;
+        const centerY = 160;
+
+        // Tính toán các đỉnh dựa trên Chiều rộng và Chiều cao
+        let ptA = { x: centerX - rectWidth / 2, y: centerY + rectHeight / 2 };
+        let ptB = { x: centerX - rectWidth / 2, y: centerY - rectHeight / 2 };
+        let ptC = { x: centerX + rectWidth / 2, y: centerY - rectHeight / 2 };
+        let ptD = { x: centerX + rectWidth / 2, y: centerY + rectHeight / 2 };
+
+        // Hàm cập nhật toàn bộ SVG của hình chữ nhật khi thay đổi thanh trượt (NEW)
+        function updateRectangleSVG() {
+            // Tính toán lại các tọa độ đỉnh
+            ptA = { x: centerX - rectWidth / 2, y: centerY + rectHeight / 2 };
+            ptB = { x: centerX - rectWidth / 2, y: centerY - rectHeight / 2 };
+            ptC = { x: centerX + rectWidth / 2, y: centerY - rectHeight / 2 };
+            ptD = { x: centerX + rectWidth / 2, y: centerY + rectHeight / 2 };
+
+            // 1. Cập nhật khối nền (rect-fill)
+            const rectFill = document.getElementById('rect-fill');
+            rectFill.setAttribute('x', ptB.x);
+            rectFill.setAttribute('y', ptB.y);
+            rectFill.setAttribute('width', rectWidth);
+            rectFill.setAttribute('height', rectHeight);
+
+            // 2. Cập nhật 4 cạnh chính
+            document.getElementById('side-AB').setAttribute('x1', ptA.x);
+            document.getElementById('side-AB').setAttribute('y1', ptA.y);
+            document.getElementById('side-AB').setAttribute('x2', ptB.x);
+            document.getElementById('side-AB').setAttribute('y2', ptB.y);
+
+            document.getElementById('side-CD').setAttribute('x1', ptC.x);
+            document.getElementById('side-CD').setAttribute('y1', ptC.y);
+            document.getElementById('side-CD').setAttribute('x2', ptD.x);
+            document.getElementById('side-CD').setAttribute('y2', ptD.y);
+
+            document.getElementById('side-AD').setAttribute('x1', ptA.x);
+            document.getElementById('side-AD').setAttribute('y1', ptA.y);
+            document.getElementById('side-AD').setAttribute('x2', ptD.x);
+            document.getElementById('side-AD').setAttribute('y2', ptD.y);
+
+            document.getElementById('side-BC').setAttribute('x1', ptB.x);
+            document.getElementById('side-BC').setAttribute('y1', ptB.y);
+            document.getElementById('side-BC').setAttribute('x2', ptC.x);
+            document.getElementById('side-BC').setAttribute('y2', ptC.y);
+
+            // 3. Cập nhật 2 đường chéo
+            document.getElementById('diag-AC').setAttribute('x1', ptA.x);
+            document.getElementById('diag-AC').setAttribute('y1', ptA.y);
+            document.getElementById('diag-AC').setAttribute('x2', ptC.x);
+            document.getElementById('diag-AC').setAttribute('y2', ptC.y);
+
+            document.getElementById('diag-BD').setAttribute('x1', ptB.x);
+            document.getElementById('diag-BD').setAttribute('y1', ptB.y);
+            document.getElementById('diag-BD').setAttribute('x2', ptD.x);
+            document.getElementById('diag-BD').setAttribute('y2', ptD.y);
+
+            // 4. Cập nhật vị trí các đỉnh tròn
+            document.getElementById('pt-A').setAttribute('cx', ptA.x);
+            document.getElementById('pt-A').setAttribute('cy', ptA.y);
+            document.getElementById('pt-B').setAttribute('cx', ptB.x);
+            document.getElementById('pt-B').setAttribute('cy', ptB.y);
+            document.getElementById('pt-C').setAttribute('cx', ptC.x);
+            document.getElementById('pt-C').setAttribute('cy', ptC.y);
+            document.getElementById('pt-D').setAttribute('cx', ptD.x);
+            document.getElementById('pt-D').setAttribute('cy', ptD.y);
+
+            // 5. Cập nhật chữ nhãn của đỉnh A, B, C, D
+            document.getElementById('lbl-A').setAttribute('x', ptA.x - 20);
+            document.getElementById('lbl-A').setAttribute('y', ptA.y + 15);
+            
+            document.getElementById('lbl-B').setAttribute('x', ptB.x - 20);
+            document.getElementById('lbl-B').setAttribute('y', ptB.y - 5);
+            
+            document.getElementById('lbl-C').setAttribute('x', ptC.x + 10);
+            document.getElementById('lbl-C').setAttribute('y', ptC.y - 5);
+            
+            document.getElementById('lbl-D').setAttribute('x', ptD.x + 10);
+            document.getElementById('lbl-D').setAttribute('y', ptD.y + 15);
+
+            // 6. Cập nhật các ký hiệu góc vuông
+            document.getElementById('angle-A').setAttribute('d', `M ${ptA.x},${ptA.y - 20} L ${ptA.x + 20},${ptA.y - 20} L ${ptA.x + 20},${ptA.y}`);
+            document.getElementById('angle-B').setAttribute('d', `M ${ptB.x},${ptB.y + 20} L ${ptB.x + 20},${ptB.y + 20} L ${ptB.x + 20},${ptB.y}`);
+            document.getElementById('angle-C').setAttribute('d', `M ${ptC.x - 20},${ptC.y} L ${ptC.x - 20},${ptC.y + 20} L ${ptC.x},${ptC.y + 20}`);
+            document.getElementById('angle-D').setAttribute('d', `M ${ptD.x - 20},${ptD.y} L ${ptD.x - 20},${ptD.y - 20} L ${ptD.x},${ptD.y - 20}`);
+
+            // 7. Cập nhật lại vị trí hiển thị nhãn số đo (ẩn đi, chờ đo mới hiển thị)
+            updateMeasurementLabelsPositions();
+        }
+
+        // Cập nhật vị trí nhãn số đo vào đúng tâm của các cạnh và đường chéo
+        function updateMeasurementLabelsPositions() {
+            const wCm = rectWidth / 10;
+            const hCm = rectHeight / 10;
+            const dCm = Math.round(Math.sqrt(wCm * wCm + hCm * hCm) * 10) / 10;
+
+            // AD (cạnh dưới)
+            setLabelPos('AD', (ptA.x + ptD.x) / 2, ptA.y + 15, `${wCm} cm`);
+            // BC (cạnh trên)
+            setLabelPos('BC', (ptB.x + ptC.x) / 2, ptB.y - 20, `${wCm} cm`);
+            // AB (cạnh trái)
+            setLabelPos('AB', ptB.x - 35, (ptB.y + ptA.y) / 2 - 10, `${hCm} cm`);
+            // CD (cạnh phải)
+            setLabelPos('CD', ptC.x + 10, (ptC.y + ptD.y) / 2 - 10, `${hCm} cm`);
+            // AC (đường chéo)
+            setLabelPos('AC', (ptA.x + ptC.x) / 2, (ptA.y + ptC.y) / 2 - 15, `${dCm} cm`);
+            // BD (đường chéo)
+            setLabelPos('BD', (ptB.x + ptD.x) / 2, (ptB.y + ptD.y) / 2 + 15, `${dCm} cm`);
+        }
+
+        function setLabelPos(id, x, y, valText) {
+            const textEl = document.getElementById(`val-${id}`);
+            const rectEl = document.getElementById(`bg-val-${id}`);
+            
+            textEl.textContent = valText;
+            textEl.setAttribute('x', x);
+            textEl.setAttribute('y', y + 13); // lệch dòng chữ cho vào giữa rect
+
+            // Đặt kích thước và vị trí hình nền cho nhãn số đo sắc nét
+            rectEl.setAttribute('x', x - 28);
+            rectEl.setAttribute('y', y);
+        }
+
+        // Sự kiện khi người dùng kéo thanh trượt chỉnh kích thước (NEW)
+        function onResizeRectangle() {
+            // Đặt lại hoạt cảnh đang chạy để tránh lỗi thước bay không đồng bộ
+            resetMeasurement();
+
+            rectWidth = parseInt(document.getElementById('slider-width').value);
+            rectHeight = parseInt(document.getElementById('slider-height').value);
+
+            // Cập nhật thông số hiển thị dạng chữ
+            document.getElementById('width-val-display').innerText = `${rectWidth / 10} cm`;
+            document.getElementById('height-val-display').innerText = `${rectHeight / 10} cm`;
+
+            // Vẽ lại toàn bộ hình chữ nhật
+            updateRectangleSVG();
+        }
+
+        // Tự động khởi chạy lần đầu tiên
+        window.onload = function() {
+            updateRectangleSVG();
+        }
+
+        // 1. Highlight yếu tố khi nhấp phím bên trái
+        function highlightElement(type) {
+            resetMeasurement(); // Đặt lại toàn bộ trước khi áp highlight mới
+            
+            const title = document.getElementById('interactive-title');
+            const subtitle = document.getElementById('interactive-subtitle');
+            const bubble = document.getElementById('action-bubble');
+            const bubbleText = document.getElementById('action-bubble-text');
+
+            bubble.classList.remove('hidden');
+
+            if (type === 'dinh') {
+                title.innerText = "Yếu tố: 4 Đỉnh (A, B, C, D)";
+                subtitle.innerText = "4 đỉnh nhọn tại các góc ngoài cùng";
+                bubbleText.innerHTML = "📍 <b>Hình chữ nhật ABCD có 4 đỉnh:</b><br>Đỉnh A, Đỉnh B, Đỉnh C và Đỉnh D.";
+
+                // Highlight các chấm tròn đỉnh to ra
+                ['A', 'B', 'C', 'D'].forEach(p => {
+                    const el = document.getElementById(`pt-${p}`);
+                    el.setAttribute('r', '10');
+                    el.setAttribute('fill', '#ef4444');
+                });
+            } 
+            else if (type === 'canh-doi') {
+                title.innerText = "Yếu tố: Hai Cặp Cạnh Đối Diện";
+                subtitle.innerText = "Cạnh đối diện luôn song song và bằng nhau";
+                bubbleText.innerHTML = `↔️ <b>Hai cặp cạnh đối diện bằng nhau:</b><br>- Cạnh AD = Cạnh BC = ${rectWidth/10} cm<br>- Cạnh AB = Cạnh CD = ${rectHeight/10} cm`;
+
+                // Tô màu các cạnh đối diện đồng màu
+                document.getElementById('side-AD').setAttribute('stroke', '#10b981');
+                document.getElementById('side-BC').setAttribute('stroke', '#10b981');
+                document.getElementById('side-AB').setAttribute('stroke', '#f43f5e');
+                document.getElementById('side-CD').setAttribute('stroke', '#f43f5e');
+
+                document.getElementById('side-AD').setAttribute('stroke-width', '4');
+                document.getElementById('side-BC').setAttribute('stroke-width', '4');
+                document.getElementById('side-AB').setAttribute('stroke-width', '4');
+                document.getElementById('side-CD').setAttribute('stroke-width', '4');
+            } 
+            else if (type === 'duong-cheo') {
+                const wCm = rectWidth / 10;
+                const hCm = rectHeight / 10;
+                const dCm = Math.round(Math.sqrt(wCm * wCm + hCm * hCm) * 10) / 10;
+
+                title.innerText = "Yếu tố: Hai Đường Chéo";
+                subtitle.innerText = "Đoạn thẳng nối liền hai đỉnh đối diện nhau";
+                bubbleText.innerHTML = `✂️ <b>Hai đường chéo bằng nhau:</b><br>- AC = BD = ${dCm} cm<br>- Đường chéo AC nối đỉnh A với C.<br>- Đường chéo BD nối đỉnh B với D.`;
+
+                // Tô màu rực rỡ và phóng dày hai nét đứt
+                document.getElementById('diag-AC').setAttribute('stroke', '#8b5cf6');
+                document.getElementById('diag-BD').setAttribute('stroke', '#ec4899');
+                document.getElementById('diag-AC').setAttribute('stroke-width', '3');
+                document.getElementById('diag-BD').setAttribute('stroke-width', '3');
+                document.getElementById('diag-AC').removeAttribute('stroke-dasharray');
+                document.getElementById('diag-BD').removeAttribute('stroke-dasharray');
+            } 
+            else if (type === 'goc') {
+                title.innerText = "Yếu tố: Bốn Góc Vuông";
+                subtitle.innerText = "Các góc ở đỉnh đều vuông góc 90 độ";
+                bubbleText.innerHTML = "📐 <b>Có 4 góc bằng nhau và bằng 90°:</b><br>Góc đỉnh A, góc đỉnh B, góc đỉnh C, góc đỉnh D.";
+
+                // Highlight rực rỡ ký hiệu góc vuông
+                ['A', 'B', 'C', 'D'].forEach(g => {
+                    const el = document.getElementById(`angle-${g}`);
+                    el.setAttribute('stroke', '#f59e0b');
+                    el.setAttribute('stroke-width', '3');
+                });
+            }
+        }
+
+        // Reset toàn bộ hình vẽ về trạng thái cơ bản gốc ban đầu
+        function resetMeasurement() {
+            // Ẩn bóng giải thích
+            document.getElementById('action-bubble').classList.add('hidden');
+
+            // Ẩn toàn bộ kết quả nhãn số đo (NEW)
+            const ids = ['AD', 'BC', 'AB', 'CD', 'AC', 'BD'];
+            ids.forEach(id => {
+                document.getElementById(`val-${id}`).classList.remove('opacity-100');
+                document.getElementById(`val-${id}`).classList.add('opacity-0');
+                document.getElementById(`bg-val-${id}`).classList.remove('opacity-100');
+                document.getElementById(`bg-val-${id}`).classList.add('opacity-0');
+            });
+
+            // Reset Đỉnh
+            ['A', 'B', 'C', 'D'].forEach(p => {
+                const el = document.getElementById(`pt-${p}`);
+                el.setAttribute('r', '5');
+                el.setAttribute('fill', '#1f2937');
+            });
+
+            // Reset Cạnh
+            ['AB', 'CD', 'AD', 'BC'].forEach(s => {
+                const el = document.getElementById(`side-${s}`);
+                el.setAttribute('stroke', '#374151');
+                el.setAttribute('stroke-width', '2.5');
+            });
+
+            // Reset Đường chéo
+            document.getElementById('diag-AC').setAttribute('stroke', '#9ca3af');
+            document.getElementById('diag-BD').setAttribute('stroke', '#9ca3af');
+            document.getElementById('diag-AC').setAttribute('stroke-width', '1.5');
+            document.getElementById('diag-BD').setAttribute('stroke-width', '1.5');
+            document.getElementById('diag-AC').setAttribute('stroke-dasharray', '4,4');
+            document.getElementById('diag-BD').setAttribute('stroke-dasharray', '4,4');
+
+            // Reset Ký hiệu Góc
+            ['A', 'B', 'C', 'D'].forEach(g => {
+                const el = document.getElementById(`angle-${g}`);
+                el.setAttribute('stroke', '#6b7280');
+                el.setAttribute('stroke-width', '1.5');
+            });
+
+            // Reset Công cụ ẩn
+            const ruler = document.getElementById('ruler');
+            ruler.setAttribute('class', 'ruler-transition opacity-0');
+            ruler.setAttribute('transform', 'translate(150, 255) rotate(0)');
+
+            const protractor = document.getElementById('protractor');
+            protractor.setAttribute('class', 'protractor-transition opacity-0');
+            protractor.setAttribute('transform', 'translate(150, 240) rotate(0)');
+
+            document.getElementById('interactive-title').innerText = "Hình Chữ Nhật ABCD";
+            document.getElementById('interactive-subtitle').innerText = "Bấm một phím bên trái để bắt đầu mô phỏng";
+        }
+
+
+        // --- HOẠT CẢNH ĐO GÓC TỰ ĐỘNG BẰNG THƯỚC ĐO GÓC ---
+        function runMeasureAngles() {
+            resetMeasurement();
+            const protractor = document.getElementById('protractor');
+            const title = document.getElementById('interactive-title');
+            const subtitle = document.getElementById('interactive-subtitle');
+            
+            title.innerText = "Mô phỏng đo 4 góc vuông";
+            protractor.setAttribute('class', 'protractor-transition opacity-100'); // Hiện thước đo góc lên
+
+            let step = 0;
+            // Đã sửa lại góc quay để thước luôn chỉ vào phía TRONG của hình chữ nhật bất kể kích cỡ nào
+            const positions = [
+                { name: "Đỉnh A", x: ptA.x, y: ptA.y, r: 0 },
+                { name: "Đỉnh B", x: ptB.x, y: ptB.y, r: 180 },
+                { name: "Đỉnh C", x: ptC.x, y: ptC.y, r: 180 },
+                { name: "Đỉnh D", x: ptD.x, y: ptD.y, r: 0 }
+            ];
+
+            function animateStep() {
+                if (step >= positions.length) {
+                    subtitle.innerText = "Đã đo xong cả 4 góc! Đều bằng 90 độ.";
+                    highlightElement('goc');
+                    return;
+                }
+
+                const pos = positions[step];
+                subtitle.innerText = `Đang di chuyển thước đo góc tới ${pos.name}...`;
+                protractor.setAttribute('transform', `translate(${pos.x}, ${pos.y}) rotate(${pos.r})`);
+                
+                // Đổi màu ký hiệu góc vuông đang đo
+                const angleLabel = pos.name.charAt(pos.name.length - 1);
+                document.getElementById(`angle-${angleLabel}`).setAttribute('stroke', '#f59e0b');
+                document.getElementById(`angle-${angleLabel}`).setAttribute('stroke-width', '3');
+
+                step++;
+                setTimeout(animateStep, 2000); // 2 giây đổi 1 góc
+            }
+
+            animateStep();
+        }
+
+
+        // --- HOẠT CẢNH ĐO SO SÁNH CÁC CẠNH ĐỐI DIỆN (UPDATED: Hiển thị số đo tự động) ---
+        function runMeasureOppositeSides() {
+            resetMeasurement();
+            const ruler = document.getElementById('ruler');
+            const title = document.getElementById('interactive-title');
+            const subtitle = document.getElementById('interactive-subtitle');
+
+            const wCm = rectWidth / 10;
+            const hCm = rectHeight / 10;
+
+            title.innerText = "So sánh độ dài các cạnh đối";
+            ruler.setAttribute('class', 'ruler-transition opacity-100');
+
+            // Bước 1: Đo cạnh đáy AD
+            subtitle.innerText = `Bước 1: Đo độ dài cạnh AD... Số đo là ${wCm} cm`;
+            ruler.setAttribute('transform', `translate(${ptA.x}, ${ptA.y + 5}) rotate(0)`);
+            document.getElementById('side-AD').setAttribute('stroke', '#10b981');
+            document.getElementById('side-AD').setAttribute('stroke-width', '4');
+
+            // Hiển thị nhãn số đo AD
+            setTimeout(() => {
+                showLabel('AD');
+            }, 800);
+
+            // Bước 2: Đo cạnh đối BC sau 3 giây
+            setTimeout(() => {
+                subtitle.innerText = `Bước 2: Di chuyển đo cạnh đối BC... Số đo cũng là ${wCm} cm!`;
+                ruler.setAttribute('transform', `translate(${ptB.x}, ${ptB.y - 5}) rotate(0)`);
+                document.getElementById('side-BC').setAttribute('stroke', '#10b981');
+                document.getElementById('side-BC').setAttribute('stroke-width', '4');
+                showLabel('BC');
+            }, 3000);
+
+            // Bước 3: Đo cạnh đứng AB sau 6 giây
+            setTimeout(() => {
+                subtitle.innerText = `Bước 3: Xoay thước để đo cạnh bên đứng AB... Số đo là ${hCm} cm`;
+                ruler.setAttribute('transform', `translate(${ptB.x - 5}, ${ptA.y}) rotate(-90)`);
+                document.getElementById('side-AB').setAttribute('stroke', '#f43f5e');
+                document.getElementById('side-AB').setAttribute('stroke-width', '4');
+                showLabel('AB');
+            }, 6000);
+
+            // Bước 4: Đo cạnh đối CD sau 9 giây
+            setTimeout(() => {
+                subtitle.innerText = `Bước 4: Đo cạnh đối CD... Số đo cũng là ${hCm} cm!`;
+                ruler.setAttribute('transform', `translate(${ptD.x + 5}, ${ptD.y}) rotate(-90)`);
+                document.getElementById('side-CD').setAttribute('stroke', '#f43f5e');
+                document.getElementById('side-CD').setAttribute('stroke-width', '4');
+                showLabel('CD');
+            }, 9000);
+
+            // Kết luận
+            setTimeout(() => {
+                subtitle.innerText = `Hoàn thành đo so sánh! Ta có: AB = CD = ${hCm} cm và AD = BC = ${wCm} cm.`;
+            }, 12000);
+        }
+
+
+        // --- HOẠT CẢNH ĐO ĐỘ DÀI HAI ĐƯỜNG CHÉO (UPDATED: Hiển thị số đo tự động) ---
+        function runMeasureDiagonals() {
+            resetMeasurement();
+            const ruler = document.getElementById('ruler');
+            const title = document.getElementById('interactive-title');
+            const subtitle = document.getElementById('interactive-subtitle');
+
+            const wCm = rectWidth / 10;
+            const hCm = rectHeight / 10;
+            // Tính đường chéo bằng định lý pytago thực tế
+            const dCm = Math.round(Math.sqrt(wCm * wCm + hCm * hCm) * 10) / 10;
+
+            title.innerText = "So sánh hai đường chéo AC và BD";
+            ruler.setAttribute('class', 'ruler-transition opacity-100');
+
+            // Tính góc xoay động cho đường chéo bằng toán học lượng giác
+            const angleDeg = Math.atan2(ptC.y - ptA.y, ptC.x - ptA.x) * 180 / Math.PI;
+            const angleDeg2 = Math.atan2(ptD.y - ptB.y, ptD.x - ptB.x) * 180 / Math.PI;
+
+            // Bước 1: Đo AC (nối từ A lên C)
+            subtitle.innerText = `Bước 1: Áp thước dọc theo đường chéo AC... Số đo là ${dCm} cm.`;
+            ruler.setAttribute('transform', `translate(${ptA.x}, ${ptA.y}) rotate(${angleDeg})`);
+            document.getElementById('diag-AC').setAttribute('stroke', '#8b5cf6');
+            document.getElementById('diag-AC').setAttribute('stroke-width', '4.5');
+            document.getElementById('diag-AC').removeAttribute('stroke-dasharray');
+
+            // Hiện kết quả AC
+            setTimeout(() => {
+                showLabel('AC');
+            }, 800);
+
+            // Bước 2: Đo BD (nối từ B xuống D) sau 3.5 giây
+            setTimeout(() => {
+                subtitle.innerText = `Bước 2: Xoay thước để đo đường chéo thứ hai BD... Kết quả đo bằng khít ${dCm} cm!`;
+                ruler.setAttribute('transform', `translate(${ptB.x}, ${ptB.y}) rotate(${angleDeg2})`);
+                document.getElementById('diag-BD').setAttribute('stroke', '#ec4899');
+                document.getElementById('diag-BD').setAttribute('stroke-width', '4.5');
+                document.getElementById('diag-BD').removeAttribute('stroke-dasharray');
+                showLabel('BD');
+            }, 3500);
+
+            // Kết luận
+            setTimeout(() => {
+                subtitle.innerText = `Kết luận: Hai đường chéo AC và BD có độ dài bằng nhau hoàn hảo (cùng bằng ${dCm} cm).`;
+            }, 7000);
+        }
+
+        // Hiện nhãn nhấp nháy trên màn hình
+        function showLabel(id) {
+            const txt = document.getElementById(`val-${id}`);
+            const bg = document.getElementById(`bg-val-${id}`);
+            
+            txt.classList.remove('opacity-0');
+            txt.classList.add('opacity-100');
+            
+            bg.classList.remove('opacity-0');
+            bg.classList.add('opacity-100');
+        }
+
+
+        // --- TRẮC NGHIỆM ÔN TẬP CHỚP NHOÁNG ---
+        function answerQuiz(questionNum, isCorrect) {
+            const feedback = document.getElementById(`quiz-feedback-${questionNum}`);
+            const buttons = document.querySelectorAll(`.quiz-btn-${questionNum}`);
+            
+            // Khóa nhấn lại
+            buttons.forEach(btn => btn.disabled = true);
+
+            feedback.classList.remove('hidden');
+            if (isCorrect) {
+                feedback.className = "mt-2 text-xs font-semibold text-emerald-600 flex items-center gap-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-check'></i> <b>CHÍNH XÁC!</b> Bạn nắm kiến thức rất xuất sắc.";
+            } else {
+                feedback.className = "mt-2 text-xs font-semibold text-rose-600 flex items-center gap-1";
+                feedback.innerHTML = "<i class='fa-solid fa-circle-xmark'></i> <b>SAI RỒI!</b> Nhận xét khẳng định: Các đường chéo luôn bằng nhau, góc bằng 90°. Hãy xem lại nhé!";
+            }
+        }
+    </script>
+</body>
+</html>
